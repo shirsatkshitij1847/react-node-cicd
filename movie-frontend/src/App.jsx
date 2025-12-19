@@ -1,29 +1,19 @@
-import { useEffect, useState } from 'react';
-import axios from 'axios';
+// movie-backend/server.js
+const express = require('express');
+const cors = require('cors');
 
-function App() {
-  const [movies, setMovies] = useState([]);
+const app = express();
+const PORT = 5000;
 
-  useEffect(() => {
-    axios.get('http://localhost:5000/data')
-      .then(res => setMovies(res.data))
-      .catch(err => console.error(err));
-  }, []);
+app.use(cors());
 
-  return (
-    <div>
-      <h1>Movie List</h1>
-      <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-        {movies.map(movie => (
-          <div key={movie.id} style={{ border: '1px solid #ccc', padding: '10px' }}>
-            <img src={movie.image} alt={movie.title} style={{ width: '200px' }} />
-            <h3>{movie.title} ({movie.year})</h3>
-            <p>{movie.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+app.get('/data', (req, res) => {
+  res.json([
+    { id: 1, name: 'Inception', year: 2010 },
+    { id: 2, name: 'Interstellar', year: 2014 }
+  ]);
+});
 
-export default App;
+app.listen(PORT, () => {
+  console.log(`Backend running on http://localhost:${PORT}`);
+});
